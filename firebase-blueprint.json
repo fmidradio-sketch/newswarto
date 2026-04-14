@@ -1,0 +1,29 @@
+{
+  "entities": {
+    "NewsPost": {
+      "title": "NewsPost",
+      "description": "A news article post",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "The title of the article" },
+        "slug": { "type": "string", "description": "URL friendly slug" },
+        "excerpt": { "type": "string", "description": "Short summary" },
+        "content": { "type": "string", "description": "HTML content" },
+        "category": { "type": "string", "enum": ["Trending", "News", "Entertainment", "Sports", "Technology", "Business", "Lifestyle"] },
+        "author": { "type": "string" },
+        "date": { "type": "string" },
+        "image": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "videoUrl": { "type": "string", "description": "Optional iframe URL for video player" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "slug", "content", "category", "author", "date"]
+    }
+  },
+  "firestore": {
+    "/posts/{postId}": {
+      "schema": "NewsPost",
+      "description": "Collection of news articles"
+    }
+  }
+}
