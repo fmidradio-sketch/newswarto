@@ -13,13 +13,13 @@ export const AdBanner: React.FC<AdBannerProps> = ({ type, className }) => {
   };
 
   return (
-    <div className={`bg-gray-100 border border-dashed border-gray-300 flex items-center justify-center overflow-hidden rounded-lg ${dimensions[type]} ${className}`}>
-      <div className="text-center">
-        <p className="text-[10px] uppercase tracking-widest text-gray-400 mb-1">Advertisement</p>
-        <p className="text-sm font-medium text-gray-500">
-          {type === 'header' && 'Leaderboard Ad (728x90)'}
-          {type === 'sidebar' && 'Skyscraper Ad (300x600)'}
-          {type === 'in-article' && 'In-Article Ad (Responsive)'}
+    <div className={`bg-gray-50 border border-gray-100 flex items-center justify-center overflow-hidden rounded-2xl shadow-inner ${dimensions[type]} ${className}`}>
+      <div className="text-center p-4">
+        <div className="inline-block px-2 py-0.5 bg-gray-200 rounded text-[8px] font-black uppercase tracking-widest text-gray-500 mb-3">ADVERTISEMENT</div>
+        <p className="text-xs font-bold text-gray-300 uppercase tracking-widest">
+          {type === 'header' && 'Leaderboard 728x90'}
+          {type === 'sidebar' && 'Skyscraper 300x600'}
+          {type === 'in-article' && 'In-Article Responsive'}
         </p>
       </div>
     </div>

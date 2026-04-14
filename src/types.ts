@@ -12,6 +12,7 @@ export interface NewsPost {
   image: string;
   tags: string[];
   videoUrl?: string;
+  status?: 'published' | 'draft';
   createdAt?: any;
 }
 

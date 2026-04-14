@@ -5,9 +5,10 @@ import { Button } from '@/components/ui/button';
 interface SocialShareProps {
   title: string;
   url: string;
+  variant?: 'horizontal' | 'vertical';
 }
 
-export const SocialShare: React.FC<SocialShareProps> = ({ title, url }) => {
+export const SocialShare: React.FC<SocialShareProps> = ({ title, url, variant = 'horizontal' }) => {
   const encodedUrl = encodeURIComponent(url);
   const encodedTitle = encodeURIComponent(title);
 
@@ -18,22 +19,48 @@ export const SocialShare: React.FC<SocialShareProps> = ({ title, url }) => {
     { name: 'LinkedIn', icon: Linkedin, color: 'bg-[#0077B5]', href: `https://www.linkedin.com/shareArticle?mini=true&url=${encodedUrl}&title=${encodedTitle}` },
   ];
 
+  if (variant === 'vertical') {
+    return (
+      <div className="flex flex-col items-center gap-3">
+        <div className="flex flex-col items-center gap-1 mb-2">
+          <Share2 className="h-4 w-4 text-gray-300" />
+          <span className="text-[8px] font-black uppercase tracking-widest text-gray-400">Share</span>
+        </div>
+        {shareLinks.map((link) => (
+          <a 
+            key={link.name} 
+            href={link.href} 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className={`${link.color} text-white p-3 rounded-2xl hover:scale-110 transition-all flex items-center justify-center shadow-lg shadow-black/5`}
+            title={`Share on ${link.name}`}
+          >
+            <link.icon className="h-4 w-4" />
+          </a>
+        ))}
+      </div>
+    );
+  }
+
   return (
-    <div className="flex flex-wrap items-center gap-2 py-6 border-y border-gray-100 my-8">
-      <span className="text-xs font-black uppercase tracking-widest text-gray-400 mr-2 flex items-center gap-2">
-        <Share2 className="h-4 w-4" /> Share
+    <div className="flex flex-wrap items-center gap-3 py-8 border-y border-gray-100 my-12">
+      <span className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 mr-4 flex items-center gap-2">
+        <Share2 className="h-4 w-4 text-red-600" /> Bagikan Artikel
       </span>
-      {shareLinks.map((link) => (
-        <a 
-          key={link.name} 
-          href={link.href} 
-          target="_blank" 
-          rel="noopener noreferrer"
-          className={`${link.color} text-white p-2 rounded-full hover:opacity-90 transition-opacity flex items-center justify-center`}
-        >
-          <link.icon className="h-4 w-4" />
-        </a>
-      ))}
+      <div className="flex flex-wrap gap-2">
+        {shareLinks.map((link) => (
+          <a 
+            key={link.name} 
+            href={link.href} 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className={`${link.color} text-white px-5 py-2.5 rounded-2xl hover:scale-105 transition-all flex items-center gap-2 shadow-lg shadow-black/5 active:scale-95`}
+          >
+            <link.icon className="h-4 w-4" />
+            <span className="text-[10px] font-black uppercase tracking-widest">{link.name}</span>
+          </a>
+        ))}
+      </div>
     </div>
   );
 };

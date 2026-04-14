@@ -3,55 +3,67 @@ import { Link } from 'react-router-dom';
 import { mockNews } from '@/src/data/mockNews';
 import { AdBanner } from './AdBanner';
 import { Card, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
+import { NewsCard } from './NewsCard';
+import { Mail, ChevronRight } from 'lucide-react';
+import { Category } from '@/src/types';
+
+const categories: Category[] = ['Trending', 'News', 'Entertainment', 'Sports', 'Technology', 'Business', 'Lifestyle'];
 
 export const Sidebar: React.FC = () => {
-  const recentPosts = mockNews.slice(0, 4);
+  const popularPosts = mockNews.slice(0, 5);
 
   return (
-    <aside className="space-y-8">
+    <aside className="space-y-12">
+      {/* Popular Posts */}
       <div>
-        <h3 className="text-lg font-black uppercase tracking-tighter mb-4 flex items-center gap-2">
-          <span className="w-1 h-6 bg-red-600 inline-block"></span>
-          Recent Posts
-        </h3>
-        <div className="space-y-4">
-          {recentPosts.map((post) => (
-            <Link key={post.id} to={`/article/${post.slug}`} className="group flex gap-4">
-              <div className="w-20 h-20 flex-shrink-0 overflow-hidden rounded-md bg-gray-100">
-                <img 
-                  src={post.image} 
-                  alt={post.title} 
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                  referrerPolicy="no-referrer"
-                />
-              </div>
-              <div className="flex flex-col justify-center">
-                <Badge variant="outline" className="w-fit text-[10px] mb-1 py-0 px-1.5 font-bold uppercase tracking-wider text-red-600 border-red-100 bg-red-50">
-                  {post.category}
-                </Badge>
-                <h4 className="text-sm font-bold leading-tight group-hover:text-red-600 transition-colors line-clamp-2">
-                  {post.title}
-                </h4>
-              </div>
+        <div className="flex items-center justify-between mb-8 border-b-2 border-gray-950 pb-4">
+          <h3 className="text-xl font-black uppercase tracking-tighter">Berita Populer</h3>
+        </div>
+        <div className="space-y-2">
+          {popularPosts.map((post) => (
+            <NewsCard key={post.id} post={post} variant="sidebar" />
+          ))}
+        </div>
+      </div>
+
+      {/* Ad Space */}
+      <AdBanner type="sidebar" />
+
+      {/* Categories */}
+      <div>
+        <div className="flex items-center justify-between mb-8 border-b-2 border-gray-950 pb-4">
+          <h3 className="text-xl font-black uppercase tracking-tighter">Kategori</h3>
+        </div>
+        <div className="grid grid-cols-1 gap-3">
+          {categories.map((cat) => (
+            <Link 
+              key={cat} 
+              to={`/category/${cat.toLowerCase()}`}
+              className="flex items-center justify-between p-5 bg-white hover:bg-gray-950 hover:text-white rounded-[1.25rem] transition-all group shadow-sm border border-gray-100"
+            >
+              <span className="text-[10px] font-black uppercase tracking-[0.3em]">{cat}</span>
+              <ChevronRight className="h-4 w-4 text-gray-300 group-hover:text-red-600 transition-colors" />
             </Link>
           ))}
         </div>
       </div>
 
-      <AdBanner type="sidebar" />
-
-      <Card className="bg-gray-900 text-white border-none overflow-hidden">
-        <CardContent className="p-6">
-          <h3 className="text-xl font-black uppercase tracking-tighter mb-2">Newsletter</h3>
-          <p className="text-sm text-gray-400 mb-4">Dapatkan berita terbaru langsung di email Anda setiap hari.</p>
-          <div className="space-y-2">
+      {/* Newsletter */}
+      <Card className="bg-gray-950 text-white border-none overflow-hidden rounded-[2rem] shadow-2xl relative">
+        <div className="absolute top-0 right-0 w-32 h-32 bg-red-600/20 rounded-full -mr-16 -mt-16 blur-3xl" />
+        <CardContent className="p-10 relative z-10">
+          <div className="h-14 w-14 bg-red-600 rounded-[1.25rem] flex items-center justify-center mb-8 shadow-lg shadow-red-600/20">
+            <Mail className="h-7 w-7 text-white" />
+          </div>
+          <h3 className="text-2xl font-black uppercase tracking-tighter mb-4 leading-tight">Berlangganan Newsletter</h3>
+          <p className="text-sm text-gray-400 mb-10 font-medium leading-relaxed">Dapatkan update berita terkini langsung di kotak masuk email Anda setiap pagi.</p>
+          <div className="space-y-4">
             <input 
               type="email" 
-              placeholder="Email Anda" 
-              className="w-full bg-gray-800 border-none rounded-md px-4 py-2 text-sm focus:ring-1 focus:ring-red-600 outline-none"
+              placeholder="Alamat Email Anda" 
+              className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-5 text-sm font-bold focus:ring-2 focus:ring-red-600 outline-none transition-all"
             />
-            <button className="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-2 rounded-md transition-colors text-sm uppercase tracking-wider">
+            <button className="w-full bg-red-600 hover:bg-red-700 text-white font-black py-5 rounded-2xl transition-all text-[10px] uppercase tracking-[0.3em] shadow-2xl shadow-red-600/20 active:scale-95">
               Daftar Sekarang
             </button>
           </div>

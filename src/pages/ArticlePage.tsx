@@ -8,7 +8,7 @@ import { SEOBreadcrumbs } from '@/src/components/SEOBreadcrumbs';
 import { SocialShare } from '@/src/components/SocialShare';
 import { NewsCard } from '@/src/components/NewsCard';
 import { Badge } from '@/components/ui/badge';
-import { Calendar, User, Tag } from 'lucide-react';
+import { Calendar, User, Tag, Clock, ChevronRight } from 'lucide-react';
 import { NewsPost } from '../types';
 
 export const ArticlePage: React.FC = () => {
@@ -57,98 +57,136 @@ export const ArticlePage: React.FC = () => {
     };
 
     fetchPost();
+    window.scrollTo(0, 0);
   }, [slug]);
 
-  if (loading) return <div className="container mx-auto px-4 py-20 text-center font-bold uppercase tracking-widest text-gray-400">Loading Article...</div>;
+  if (loading) return (
+    <div className="container mx-auto px-4 py-20 flex flex-col items-center justify-center gap-4">
+      <div className="h-12 w-12 border-4 border-red-100 border-t-red-600 rounded-full animate-spin" />
+      <p className="font-black uppercase tracking-widest text-xs text-gray-400">Memuat Artikel...</p>
+    </div>
+  );
 
   if (!post) {
     return (
       <div className="container mx-auto px-4 py-20 text-center">
-        <h1 className="text-4xl font-black mb-4">404 - Berita Tidak Ditemukan</h1>
-        <Link to="/" className="text-red-600 font-bold hover:underline">Kembali ke Beranda</Link>
+        <div className="h-24 w-24 bg-red-50 rounded-full flex items-center justify-center mx-auto mb-8">
+          <Tag className="h-10 w-10 text-red-600" />
+        </div>
+        <h1 className="text-4xl font-black mb-4 tracking-tighter uppercase">Berita Tidak Ditemukan</h1>
+        <p className="text-gray-500 mb-8 font-medium">Maaf, artikel yang Anda cari tidak tersedia atau telah dihapus.</p>
+        <Link to="/" className="inline-block bg-gray-900 text-white font-black px-10 py-4 rounded-full uppercase tracking-widest text-xs shadow-xl shadow-gray-900/10 transition-all active:scale-95">
+          Kembali ke Beranda
+        </Link>
       </div>
     );
   }
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <SEOBreadcrumbs items={[
-        { label: post.category, href: `/category/${post.category.toLowerCase()}` },
-        { label: post.title }
-      ]} />
+      <div className="mb-10">
+        <SEOBreadcrumbs items={[
+          { label: post.category, href: `/category/${post.category.toLowerCase()}` },
+          { label: post.title }
+        ]} />
+      </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-16">
         <article className="lg:col-span-2">
-          <header className="mb-8">
-            <Badge className="mb-4 bg-red-600 hover:bg-red-700 text-white border-none font-bold uppercase tracking-widest px-3 py-1">
-              {post.category}
-            </Badge>
-            <h1 className="text-3xl md:text-5xl font-black leading-tight tracking-tighter mb-6">
+          <header className="mb-12">
+            <div className="flex items-center gap-4 mb-8">
+              <span className="bg-red-600 text-white text-[10px] font-black uppercase tracking-[0.2em] px-4 py-2 rounded-xl shadow-lg shadow-red-600/20">
+                {post.category}
+              </span>
+              <div className="flex items-center gap-2 text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">
+                <Clock className="h-3.5 w-3.5 text-red-600" /> {post.date}
+              </div>
+            </div>
+            <h1 className="text-3xl md:text-6xl font-black leading-[1.1] tracking-tighter mb-10 text-gray-950">
               {post.title}
             </h1>
-            <div className="flex flex-wrap items-center gap-6 text-xs font-bold text-gray-400 uppercase tracking-widest border-b border-gray-100 pb-6">
-              <span className="flex items-center gap-2 text-gray-900"><User className="h-4 w-4 text-red-600" /> {post.author}</span>
-              <span className="flex items-center gap-2"><Calendar className="h-4 w-4" /> {post.date}</span>
+            <div className="flex flex-wrap items-center gap-8 text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] border-y border-gray-100 py-8">
+              <span className="flex items-center gap-3 text-gray-950"><User className="h-4.5 w-4.5 text-red-600" /> Oleh: {post.author}</span>
+              <span className="flex items-center gap-3"><Calendar className="h-4.5 w-4.5 text-red-600" /> {post.date}</span>
+              <span className="flex items-center gap-3"><Clock className="h-4.5 w-4.5 text-red-600" /> 5 Menit Baca</span>
             </div>
           </header>
 
           {/* Featured Image or Video */}
-          {post.videoUrl ? (
-            <div className="aspect-video overflow-hidden rounded-xl bg-gray-900 mb-8">
-              <iframe 
-                src={post.videoUrl.includes('youtube.com/watch') 
-                  ? post.videoUrl.replace('watch?v=', 'embed/') 
-                  : post.videoUrl.includes('youtu.be/') 
-                    ? post.videoUrl.replace('youtu.be/', 'youtube.com/embed/') 
-                    : post.videoUrl
-                }
-                title={post.title}
-                className="w-full h-full"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              ></iframe>
-            </div>
-          ) : (
-            <div className="aspect-[16/9] overflow-hidden rounded-xl bg-gray-100 mb-8">
-              <img src={post.image} alt={post.title} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
-            </div>
-          )}
-
-          <SocialShare title={post.title} url={window.location.href} />
-          <AdBanner type="in-article" />
-
-          <div 
-            className="prose prose-lg max-w-none prose-headings:font-black prose-headings:tracking-tighter prose-p:leading-relaxed prose-p:text-gray-700 prose-a:text-red-600"
-            dangerouslySetInnerHTML={{ __html: post.content }}
-          />
-
-          <AdBanner type="in-article" />
-
-          <div className="flex flex-wrap gap-2 mt-12 mb-8">
-            <span className="text-xs font-black uppercase tracking-widest text-gray-400 flex items-center gap-2 mr-2">
-              <Tag className="h-4 w-4" /> Tags:
-            </span>
-            {post.tags.map((tag) => (
-              <Badge key={tag} variant="secondary" className="bg-gray-100 hover:bg-gray-200 text-gray-600 border-none font-bold text-[10px] uppercase tracking-widest">
-                #{tag}
-              </Badge>
-            ))}
+          <div className="mb-12 shadow-2xl shadow-gray-200/50 rounded-[2.5rem] overflow-hidden">
+            {post.videoUrl ? (
+              <div className="aspect-video bg-gray-950">
+                <iframe 
+                  src={post.videoUrl.includes('youtube.com/watch') 
+                    ? post.videoUrl.replace('watch?v=', 'embed/') 
+                    : post.videoUrl.includes('youtu.be/') 
+                      ? post.videoUrl.replace('youtu.be/', 'youtube.com/embed/') 
+                      : post.videoUrl
+                  }
+                  title={post.title}
+                  className="w-full h-full"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                ></iframe>
+              </div>
+            ) : (
+              <div className="aspect-[16/9] bg-gray-50">
+                <img src={post.image} alt={post.title} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
+              </div>
+            )}
           </div>
 
-          <section className="pt-12 border-t border-gray-100">
-            <h3 className="text-xl font-black uppercase tracking-tighter mb-8 flex items-center gap-2">
-              <span className="w-1.5 h-8 bg-red-600 inline-block"></span>
-              Berita Terkait
-            </h3>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {relatedPosts.map((p) => (
-                <NewsCard key={p.id} post={p} />
-              ))}
+          <div className="flex flex-col md:flex-row gap-12">
+            <div className="md:w-16 flex-shrink-0">
+              <div className="sticky top-32">
+                <SocialShare title={post.title} url={window.location.href} variant="vertical" />
+              </div>
             </div>
-          </section>
+            
+            <div className="flex-1">
+              <AdBanner type="in-article" className="mb-12" />
+
+              <div 
+                className="prose prose-2xl max-w-none prose-headings:font-black prose-headings:tracking-tighter prose-p:leading-[1.8] prose-p:text-gray-800 prose-p:mb-10 prose-a:text-red-600 prose-a:font-black prose-a:no-underline hover:prose-a:underline prose-img:rounded-[2rem] prose-img:shadow-2xl prose-img:my-16"
+                dangerouslySetInnerHTML={{ __html: post.content }}
+              />
+
+              <AdBanner type="in-article" className="my-16" />
+
+              <div className="flex flex-wrap gap-3 mt-16 mb-16 p-10 bg-gray-50 rounded-[2.5rem] border border-gray-100">
+                <span className="w-full text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 flex items-center gap-3 mb-4">
+                  <Tag className="h-4.5 w-4.5 text-red-600" /> Topik Terkait:
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {post.tags.map((tag) => (
+                    <Badge key={tag} variant="secondary" className="bg-white hover:bg-red-600 hover:text-white text-gray-900 border border-gray-100 font-black text-[10px] uppercase tracking-widest px-6 py-3 rounded-2xl transition-all cursor-pointer shadow-sm active:scale-95">
+                      #{tag}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
+
+              {/* Related News Section */}
+              <section className="pt-16 border-t-2 border-gray-950">
+                <div className="flex items-center justify-between mb-12">
+                  <h3 className="text-3xl font-black uppercase tracking-tighter flex items-center gap-3">
+                    <span className="w-2.5 h-10 bg-red-600 inline-block rounded-full"></span> Baca Juga
+                  </h3>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+                  {relatedPosts.map((p) => (
+                    <NewsCard key={p.id} post={p} />
+                  ))}
+                </div>
+              </section>
+            </div>
+          </div>
         </article>
 
-        <Sidebar />
+        <aside className="space-y-12">
+          <Sidebar />
+          <AdBanner type="sidebar" />
+        </aside>
       </div>
     </div>
   );

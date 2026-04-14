@@ -21,6 +21,7 @@ export const CategoryPage: React.FC = () => {
         const q = query(
           collection(db, 'posts'), 
           where('category', '==', displayCategory),
+          where('status', '==', 'published'),
           orderBy('createdAt', 'desc')
         );
         const querySnapshot = await getDocs(q);
